@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import prisma from "./lib/prisma.js";
+import prisma, { isDatabaseConfigured } from "./lib/prisma.js";
 
 import authRoutes from "./routes/auth.js";
 import programRoutes from "./routes/programs.js";
@@ -33,6 +33,14 @@ app.get("/", (req, res) => {
 
 // Test PostgreSQL
 app.get("/api/db-test", async (req, res) => {
+  if (!isDatabaseConfigured()) {
+    return res.status(503).json({
+      success: false,
+      code: "DATABASE_NOT_CONFIGURED",
+      message: "La connexion PostgreSQL n'est pas configurée",
+    });
+  }
+
   try {
     const users = await prisma.user.count();
 

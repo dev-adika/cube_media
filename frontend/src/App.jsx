@@ -3,7 +3,7 @@ import "./App.css";
 import { useEffect, useState } from "react";
 import Admin from "./Admin";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 const programs = [
   {
