@@ -8,8 +8,11 @@ const ca = readFileSync(
   "utf8"
 );
 
+const databaseUrl = new URL(process.env.DATABASE_URL);
+databaseUrl.searchParams.delete("sslmode");
+
 const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: databaseUrl.toString(),
   ssl: {
     ca,
     rejectUnauthorized: true,

@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { login, logout, getToken } from "./services/auth";
 import "./Admin.css";
 
@@ -107,6 +107,7 @@ export default function Admin() {
   const [password, setPassword] = useState("");
   const [section, setSection] = useState("programs");
   const [items, setItems] = useState([]);
+  const [itemsLoading, setItemsLoading] = useState(() => Boolean(getToken()));
   const [programs, setPrograms] = useState([]);
   const [form, setForm] = useState(emptyForm("programs"));
   const [editingId, setEditingId] = useState(null);
@@ -116,7 +117,7 @@ export default function Admin() {
 
   const current = sections[section];
 
-  async function apiRequest(path, options = {}) {
+  const apiRequest = useCallback(async (path, options = {}) => {
     const response = await fetch(`${API_URL}${path}`, {
       ...options,
       headers: {
@@ -128,47 +129,66 @@ export default function Admin() {
 
     const data = await response.json().catch(() => ({}));
 
-    if (response.status === 401 || response.status === 403) {
-      logout();
-      setAuthenticated(false);
-      throw new Error(data.message || "Session expirée. Reconnecte-toi.");
-    }
-
     if (!response.ok) {
-      throw new Error(data.message || "Une erreur est survenue.");
+      const requestError = new Error(
+        data.message || "Une erreur est survenue."
+      );
+      requestError.status = response.status;
+      throw requestError;
     }
 
     return data;
-  }
+  }, []);
 
-  async function loadItems() {
-    setLoading(true);
-    setError("");
-    try {
-      const data = await apiRequest(`/${current.endpoint}/admin`);
-      setItems(Array.isArray(data) ? data : data.items || data.data || []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+  const handleApiError = useCallback((err) => {
+    if (err.status === 401 || err.status === 403) {
+      logout();
+      setAuthenticated(false);
     }
-  }
+    setError(err.message);
+  }, []);
 
-  async function loadPrograms() {
-    try {
-      const data = await apiRequest("/programs/admin");
-      setPrograms(Array.isArray(data) ? data : []);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
+  const loadItems = useCallback(async () => {
+    const data = await apiRequest(`/${current.endpoint}/admin`);
+    return Array.isArray(data) ? data : data.items || data.data || [];
+  }, [apiRequest, current.endpoint]);
+
+  const loadPrograms = useCallback(async () => {
+    const data = await apiRequest("/programs/admin");
+    return Array.isArray(data) ? data : [];
+  }, [apiRequest]);
 
   useEffect(() => {
-    if (authenticated) {
-      loadItems();
-      if (section === "episodes") loadPrograms();
+    if (!authenticated) return;
+    let active = true;
+
+    loadItems()
+      .then((data) => {
+        if (!active) return;
+        setError("");
+        setItems(data);
+      })
+      .catch((err) => {
+        if (active) handleApiError(err);
+      })
+      .finally(() => {
+        if (active) setItemsLoading(false);
+      });
+
+    if (section === "episodes") {
+      loadPrograms()
+        .then((data) => {
+          if (active) setPrograms(data);
+        })
+        .catch((err) => {
+          if (active) handleApiError(err);
+        });
     }
-  }, [authenticated, section]);
+
+    return () => {
+      active = false;
+    };
+  }, [authenticated, section, loadItems, loadPrograms, handleApiError]);
 
   async function handleLogin(event) {
     event.preventDefault();
@@ -176,10 +196,11 @@ export default function Admin() {
     setError("");
     try {
       await login(email, password);
+      setItemsLoading(true);
       setAuthenticated(true);
       setPassword("");
     } catch (err) {
-      setError(err.message);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
@@ -237,9 +258,9 @@ export default function Admin() {
 
       setMessage(editingId ? "Modification enregistrée !" : "Émission créée avec succès.");
       resetForm();
-      await loadItems();
+      setItems(await loadItems());
     } catch (err) {
-      setError(err.message);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
@@ -255,15 +276,16 @@ export default function Admin() {
       await apiRequest(`/${current.endpoint}/${id}`, { method: "DELETE" });
       setMessage("Contenu supprimé.");
       if (editingId === id) resetForm();
-      await loadItems();
+      setItems(await loadItems());
     } catch (err) {
-      setError(err.message);
+      handleApiError(err);
     } finally {
       setLoading(false);
     }
   }
 
   function changeSection(key) {
+    setItemsLoading(true);
     setSection(key);
     setForm(emptyForm(key));
     setEditingId(null);
@@ -463,8 +485,8 @@ export default function Admin() {
             <span>{items.length} élément(s)</span>
           </div>
 
-          {loading && <p>Chargement...</p>}
-          {!loading && items.length === 0 && (
+          {(loading || itemsLoading) && <p>Chargement...</p>}
+          {!loading && !itemsLoading && items.length === 0 && (
             <p className="admin-empty">Aucun contenu pour le moment.</p>
           )}
 
