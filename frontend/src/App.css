@@ -849,3 +849,93 @@ footer > small {
   background-size: cover;
   background-position: center;
 }
+/* CORRECTION AFFICHAGE DES TEXTES */
+
+.hero,
+.hero *,
+.navbar,
+.navbar *,
+.univers,
+.univers *,
+footer,
+footer * {
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+/* ANIMATION DES GRANDS TITRES */
+
+@keyframes cubeTitleLoop {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  15%, 75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  90% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.hero h1,
+.section-heading h2,
+.about h2,
+.media-hero h1 {
+  animation: cubeTitleLoop 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .section-heading h2,
+  .about h2,
+  .media-hero h1 {
+    animation: none;
+  }
+}
+/* ANIMATION MACHINE À ÉCRIRE CUBE */
+
+.hero h1.typing-title {
+  animation: none;
+}
+
+.typing-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.typing-line {
+  display: block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: none;
+}
+
+.typing-line:first-child {
+  color: #202020;
+  animation: firstLine 14s steps(22, end) infinite;
+}
+
+.typing-line.second-line {
+  color: #FF6038;
+  animation: secondLine 14s steps(24, end) infinite;
+}
+
+@keyframes firstLine {
+  0% { width: 0; }
+  25%, 75% { width: 100%; }
+  93%, 100% { width: 0; }
+}
+
+@keyframes secondLine {
+  0%, 25% { width: 0; }
+  50%, 57% { width: 100%; }
+  75%, 100% { width: 0; }
+}

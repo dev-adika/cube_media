@@ -285,11 +285,10 @@ function Home() {
             LE MÉDIA DES IDÉES ET DE L'AVENIR
           </p>
 
-          <h1>
-            L'écran des idées.
-            <br />
-            <span>La voix de l'avenir.</span>
-          </h1>
+          <h1 className="typing-title">
+  <span className="typing-line">L'écran des idées.</span>
+  <span className="typing-line second-line">La voix de l'avenir.</span>
+</h1>
 
           <p className="hero-description">
             Nous donnons la parole aux esprits créatifs, aux entrepreneurs
