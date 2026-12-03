@@ -1,5 +1,5 @@
 
-const API_URL = "/api";
+const API_URL = "https://cube-medias-api.rastizy2007.workers.dev/api";
 
 async function request(endpoint) {
   const response = await fetch(`${API_URL}${endpoint}`);

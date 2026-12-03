@@ -3,7 +3,7 @@ import "./App.css";
 import { useEffect, useState } from "react";
 import Admin from "./Admin";
 
-const API_URL = "/api";
+const API_URL = "https://cube-medias-api.rastizy2007.workers.dev/api";
 
 const programs = [
   {

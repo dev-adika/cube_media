@@ -1,5 +1,5 @@
 
-const API_URL = "/api/auth";
+const API_URL = "https://cube-medias-api.rastizy2007.workers.dev/api/auth";
 
 export async function login(email, password) {
   const response = await fetch(`${API_URL}/login`, {
