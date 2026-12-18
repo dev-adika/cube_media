@@ -1,4 +1,3 @@
-
 import "./App.css";
 import { useEffect, useState } from "react";
 import Admin from "./Admin";
@@ -32,8 +31,8 @@ const programs = [
 function Header() {
   return (
     <nav className="navbar">
-      <a className="logo" href="/">
-        CUBE<span>.</span><small>MÉDIAS</small>
+      <a className="logo" href="/" aria-label="CUBE MÉDIAS - Accueil">
+        <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
       </a>
 
       <div className="nav-links">
@@ -247,8 +246,8 @@ function MediaPage({ type }) {
       </section>
 
       <footer>
-        <a className="logo footer-logo" href="/">
-          CUBE<span>.</span><small>MÉDIAS</small>
+        <a className="logo footer-logo" href="/" aria-label="CUBE MÉDIAS - Accueil">
+          <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
         </a>
         <p>L'écran des idées. La voix de l'avenir.</p>
         <a href="mailto:contact@cubemedias.com">Nous écrire ↗</a>
@@ -262,8 +261,8 @@ function Home() {
   return (
     <main>
       <nav className="navbar">
-        <a className="logo" href="#accueil">
-          CUBE<span>.</span><small>MÉDIAS</small>
+        <a className="logo" href="#accueil" aria-label="CUBE MÉDIAS - Accueil">
+          <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
         </a>
 
         <div className="nav-links">
@@ -397,8 +396,8 @@ function Home() {
       </section>
 
       <footer id="contact">
-        <a className="logo footer-logo" href="#accueil">
-          CUBE<span>.</span><small>MÉDIAS</small>
+        <a className="logo footer-logo" href="#accueil" aria-label="CUBE MÉDIAS - Accueil">
+          <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
         </a>
         <p>L'écran des idées. La voix de l'avenir.</p>
         <a href="mailto:contact@cubemedias.com">Nous écrire ↗</a>

@@ -816,6 +816,7 @@ footer > small {
     padding: 85px 5%;
   }
 }
+<<<<<<< HEAD
 /* NOUVEAUX VISUELS CUBE MÉDIAS */
 
 .media-hero-tv {
@@ -840,10 +841,196 @@ footer > small {
     url("/images/tv-studio.png");
   background-size: cover;
   background-position: center;
+=======
+
+/* =========================================================
+   IDENTITÉ OFFICIELLE CUBE MÉDIAS — BLEU & BLANC
+   Les règles ci-dessous harmonisent le site sans toucher
+   aux composants ni aux fonctionnalités existantes.
+========================================================= */
+
+:root {
+  --orange: #FFFFFF;
+  --muted: #DCE8FF;
+  --surface: #FFFFFF;
+  --dark: #071B49;
+  --border: rgba(17, 55, 126, 0.14);
+  --cream: #F3F7FF;
+  --cube-blue: #061B58;
+  --cube-blue-light: #1768C8;
+  --cube-blue-mid: #0B3D91;
+  --cube-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #F3F7FF;
+  color: #10244D;
+}
+
+.navbar {
+  position: relative;
+  z-index: 10;
+  min-height: 88px;
+  background: linear-gradient(105deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 28px rgba(3, 22, 68, 0.13);
+}
+
+.logo {
+  align-items: center;
+  min-width: 150px;
+}
+
+.logo-image {
+  display: block;
+  width: 170px;
+  height: 64px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nav-links a,
+.contact-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-links a:hover,
+.contact-link:hover,
+.contact-link span {
+  color: #FFFFFF;
+}
+
+.nav-links a,
+.contact-link {
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.nav-links a:hover,
+.contact-link:hover {
+  opacity: .72;
+  transform: translateY(-1px);
+}
+
+.hero {
+  color: #FFFFFF;
+  background:
+    radial-gradient(ellipse at 78% 42%, rgba(74, 151, 255, 0.35), transparent 42%),
+    linear-gradient(118deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+}
+
+.hero h1,
+.about h2 {
+  color: #FFFFFF;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about h2 span {
+  color: #BBD8FF;
+}
+
+.eyebrow,
+.live-dot,
+.program-number,
+.program-category,
+.visual-caption span:first-child {
+  color: #D8E8FF;
+}
+
+.live-dot {
+  background: #FFFFFF;
+  box-shadow: 0 0 14px rgba(255, 255, 255, .8);
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, .82);
+}
+
+.primary-button {
+  background: #FFFFFF;
+  color: #08245F;
+  border-radius: 4px;
+  box-shadow: 0 10px 26px rgba(2, 19, 60, .18);
+}
+
+.primary-button:hover {
+  background: #DCEAFF;
+  color: #061B58;
+}
+
+.secondary-button {
+  color: #FFFFFF;
+}
+
+.hero-visual {
+  animation: cube-float 7s ease-in-out infinite;
+}
+
+.visual-orbit {
+  border-color: rgba(255, 255, 255, .45);
+}
+
+.orbit-two {
+  border-color: rgba(255, 255, 255, .25);
+}
+
+.visual-center {
+  background: radial-gradient(circle, #FFFFFF, #DCEAFF 78%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 0 90px rgba(135, 190, 255, .28);
+}
+
+.visual-center span {
+  color: #0B3D91;
+}
+
+.visual-center small,
+.visual-caption,
+.hero-bottom {
+  color: rgba(255, 255, 255, .78);
+}
+
+.hero-bottom {
+  border-top-color: rgba(255, 255, 255, .25);
+}
+
+.univers {
+  background: #FFFFFF;
+}
+
+.univers,
+.programs {
+  color: #10244D;
+}
+
+.section-heading h2,
+.program-row h3 {
+  color: #071B49;
+}
+
+.section-heading > p,
+.program-description {
+  color: #60718F;
+}
+
+.tv-card,
+.radio-card {
+  background-image:
+    linear-gradient(0deg, rgba(4, 24, 75, .94), rgba(12, 69, 151, .40)),
+    url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1400&q=85");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, .2);
+>>>>>>> 452e69c (Mise à jour du design CUBE MEDIAS)
 }
 
 .radio-card {
   background-image:
+<<<<<<< HEAD
     linear-gradient(0deg, rgba(12, 12, 12, 0.90), rgba(12, 12, 12, 0.12)),
     url("/images/radio-studio.png");
   background-size: cover;
@@ -938,4 +1125,203 @@ footer * {
   0%, 25% { width: 0; }
   50%, 57% { width: 100%; }
   75%, 100% { width: 0; }
+=======
+    linear-gradient(0deg, rgba(4, 24, 75, .94), rgba(12, 69, 151, .40)),
+    url("https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1400&q=85");
+}
+
+.universe-card h3,
+.universe-card > div > p,
+.universe-card .card-index,
+.universe-card .coming-soon {
+  color: #FFFFFF;
+}
+
+.universe-card h3 span {
+  color: #BBD8FF;
+}
+
+.universe-card .coming-soon {
+  border-color: rgba(255, 255, 255, .6);
+}
+
+.card-arrow {
+  color: #FFFFFF;
+}
+
+.program-list {
+  border-top-color: rgba(17, 55, 126, .18);
+}
+
+.program-row {
+  border-bottom-color: rgba(17, 55, 126, .18);
+}
+
+.program-row:hover {
+  background: #EAF2FF;
+}
+
+.program-number,
+.program-category,
+.program-arrow,
+.section-number {
+  color: #1768C8;
+}
+
+.about {
+  color: #FFFFFF;
+  background:
+    radial-gradient(ellipse at center, rgba(77, 149, 255, .25), transparent 62%),
+    linear-gradient(115deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+}
+
+.about h2 {
+  color: #FFFFFF;
+}
+
+.about h2 span,
+.about .eyebrow {
+  color: #D8E8FF;
+}
+
+.about > p:last-child {
+  color: rgba(255, 255, 255, .82);
+}
+
+footer {
+  background: linear-gradient(105deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+
+footer > p,
+footer > a:not(.logo),
+footer > small {
+  color: rgba(255, 255, 255, .88);
+}
+
+.footer-logo .logo-image {
+  object-position: left center;
+}
+
+.media-page {
+  background: #F3F7FF;
+}
+
+.media-hero {
+  background-color: #061B58;
+}
+
+.media-hero-tv {
+  background-image:
+    linear-gradient(90deg, rgba(4, 20, 65, .94), rgba(7, 48, 112, .58)),
+    url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=2400&q=85");
+}
+
+.media-hero-radio {
+  background-image:
+    linear-gradient(90deg, rgba(4, 20, 65, .94), rgba(7, 48, 112, .58)),
+    url("https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=2400&q=85");
+}
+
+.media-hero h1,
+.media-description {
+  color: #FFFFFF;
+}
+
+.media-hero h1 span,
+.media-hero > .eyebrow {
+  color: #D8E8FF;
+}
+
+.media-empty {
+  background: rgba(255, 255, 255, .97);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 10px;
+  box-shadow: 0 22px 60px rgba(2, 19, 60, .2);
+}
+
+.media-empty h2 {
+  color: #071B49;
+}
+
+.media-empty > p:not(.eyebrow) {
+  color: #60718F;
+}
+
+.media-icon {
+  background: #E7F0FF;
+  color: #0B3D91;
+}
+
+.media-empty .eyebrow,
+.media-empty .coming-soon {
+  color: #1768C8;
+}
+
+.media-empty .coming-soon {
+  border-color: rgba(23, 104, 200, .35);
+}
+
+.media-hero > .primary-button {
+  margin-top: 12px;
+}
+
+@keyframes cube-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    padding: 12px 5%;
+  }
+
+  .logo-image {
+    width: 145px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    background: linear-gradient(105deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+  }
+
+  .logo-image {
+    width: 132px;
+    height: 50px;
+  }
+
+  .hero {
+    background:
+      radial-gradient(ellipse at 75% 30%, rgba(74, 151, 255, .28), transparent 42%),
+      linear-gradient(145deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+  }
+
+  .hero-bottom {
+    gap: 12px;
+    font-size: 7px;
+  }
+
+  .media-hero {
+    min-height: 650px;
+    padding: 85px 5%;
+  }
+
+  footer {
+    background: linear-gradient(145deg, #1768C8 0%, #0B3D91 48%, #061B58 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+>>>>>>> 452e69c (Mise à jour du design CUBE MEDIAS)
 }
