@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { useEffect, useState } from "react";
 import Admin from "./Admin";
@@ -31,8 +32,18 @@ const programs = [
 function Header() {
   return (
     <nav className="navbar">
-      <a className="logo" href="/" aria-label="CUBE MÉDIAS - Accueil">
-        <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
+      <a
+        className="logo"
+        href="/"
+        aria-label="CUBE MÉDIAS - Accueil"
+        translate="no"
+      >
+        <img
+          src="/images/cube-logo.png"
+          alt="CUBE MÉDIAS"
+          className="logo-image"
+          translate="no"
+        />
       </a>
 
       <div className="nav-links">
@@ -108,10 +119,11 @@ function MediaPage({ type }) {
 
       <section className="media-hero">
         <p className="eyebrow">
-          CUBE MÉDIAS / {isTV ? "UNIVERS IMAGE" : "UNIVERS SON"}
+          <span translate="no">CUBE MÉDIAS</span> /{" "}
+          {isTV ? "UNIVERS IMAGE" : "UNIVERS SON"}
         </p>
 
-        <h1>
+        <h1 translate="no">
           CUBE <span>{isTV ? "TV" : "RADIO"}</span>
         </h1>
 
@@ -124,7 +136,10 @@ function MediaPage({ type }) {
         {loading && (
           <div className="media-empty">
             <h2>Chargement des contenus...</h2>
-            <p>Nous préparons votre expérience {name}.</p>
+            <p>
+              Nous préparons votre expérience{" "}
+              <span translate="no">{name}</span>.
+            </p>
           </div>
         )}
 
@@ -139,7 +154,9 @@ function MediaPage({ type }) {
           <div className="media-empty">
             <div className="media-icon">{isTV ? "▶" : "♫"}</div>
 
-            <p className="eyebrow">CUBE MÉDIAS</p>
+            <p className="eyebrow">
+              <span translate="no">CUBE MÉDIAS</span>
+            </p>
 
             <h2>
               {isTV
@@ -216,7 +233,9 @@ function MediaPage({ type }) {
                 )}
 
                 <p className="eyebrow" style={{ marginTop: "18px" }}>
-                  {episode.program?.title || name}
+                  {episode.program?.title || (
+                    <span translate="no">{name}</span>
+                  )}
                 </p>
 
                 <h2 style={{ margin: "8px 0", fontSize: "21px" }}>
@@ -246,9 +265,20 @@ function MediaPage({ type }) {
       </section>
 
       <footer>
-        <a className="logo footer-logo" href="/" aria-label="CUBE MÉDIAS - Accueil">
-          <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
+        <a
+          className="logo footer-logo"
+          href="/"
+          aria-label="CUBE MÉDIAS - Accueil"
+          translate="no"
+        >
+          <img
+            src="/images/cube-logo.png"
+            alt="CUBE MÉDIAS"
+            className="logo-image"
+            translate="no"
+          />
         </a>
+
         <p>L'écran des idées. La voix de l'avenir.</p>
         <a href="mailto:contact@cubemedias.com">Nous écrire ↗</a>
         <small>© 2026 CUBE MÉDIAS — Tous droits réservés.</small>
@@ -261,8 +291,18 @@ function Home() {
   return (
     <main>
       <nav className="navbar">
-        <a className="logo" href="#accueil" aria-label="CUBE MÉDIAS - Accueil">
-          <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
+        <a
+          className="logo"
+          href="#accueil"
+          aria-label="CUBE MÉDIAS - Accueil"
+          translate="no"
+        >
+          <img
+            src="/images/cube-logo.png"
+            alt="CUBE MÉDIAS"
+            className="logo-image"
+            translate="no"
+          />
         </a>
 
         <div className="nav-links">
@@ -285,9 +325,13 @@ function Home() {
           </p>
 
           <h1 className="typing-title">
-  <span className="typing-line">L'écran des idées.</span>
-  <span className="typing-line second-line">La voix de l'avenir.</span>
-</h1>
+            <span className="slogan-line slogan-first">
+              L'écran des idées.
+            </span>
+            <span className="slogan-line slogan-second">
+              La voix de l'avenir.
+            </span>
+          </h1>
 
           <p className="hero-description">
             Nous donnons la parole aux esprits créatifs, aux entrepreneurs
@@ -296,7 +340,7 @@ function Home() {
 
           <div className="hero-actions">
             <a href="#univers" className="primary-button">
-              Explorer CUBE MÉDIAS <span>↗</span>
+              Explorer <span translate="no">CUBE MÉDIAS</span> <span>↗</span>
             </a>
             <a href="#apropos" className="secondary-button">
               Découvrir notre vision
@@ -308,7 +352,7 @@ function Home() {
           <div className="visual-orbit orbit-one" />
           <div className="visual-orbit orbit-two" />
           <div className="visual-center">
-            <span>C</span>
+            <span translate="no">C</span>
             <small>CRÉER · INFORMER · INSPIRER</small>
           </div>
           <div className="visual-caption">
@@ -327,7 +371,9 @@ function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">NOS UNIVERS</p>
-            <h2>Un média. <span>Plusieurs horizons.</span></h2>
+            <h2>
+              Un média. <span>Plusieurs horizons.</span>
+            </h2>
           </div>
           <p>Des contenus pour apprendre, comprendre et entreprendre.</p>
         </div>
@@ -336,10 +382,14 @@ function Home() {
           <a className="universe-card tv-card" href="/tv">
             <span className="card-index">01 / IMAGE</span>
             <div>
-              <p>CUBE MÉDIAS PRÉSENTE</p>
-              <h3>CUBE <span>TV</span></h3>
+              <p><span translate="no">CUBE MÉDIAS</span> PRÉSENTE</p>
+              <h3 translate="no">
+                CUBE <span>TV</span>
+              </h3>
               <p>Des histoires et des images qui inspirent.</p>
-              <span className="coming-soon">DÉCOUVRIR CUBE TV ↗</span>
+              <span className="coming-soon">
+                DÉCOUVRIR <span translate="no">CUBE TV</span> ↗
+              </span>
             </div>
             <span className="card-arrow">↗</span>
           </a>
@@ -347,10 +397,14 @@ function Home() {
           <a className="universe-card radio-card" href="/radio">
             <span className="card-index">02 / SON</span>
             <div>
-              <p>CUBE MÉDIAS PRÉSENTE</p>
-              <h3>CUBE <span>RADIO</span></h3>
+              <p><span translate="no">CUBE MÉDIAS</span> PRÉSENTE</p>
+              <h3 translate="no">
+                CUBE <span>RADIO</span>
+              </h3>
               <p>Des voix, des idées et des conversations.</p>
-              <span className="coming-soon">DÉCOUVRIR CUBE RADIO ↗</span>
+              <span className="coming-soon">
+                DÉCOUVRIR <span translate="no">CUBE RADIO</span> ↗
+              </span>
             </div>
             <span className="card-arrow">↗</span>
           </a>
@@ -361,7 +415,9 @@ function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">LES SUJETS QUI NOUS ANIMENT</p>
-            <h2>Penser. Oser. <span>Construire.</span></h2>
+            <h2>
+              Penser. Oser. <span>Construire.</span>
+            </h2>
           </div>
           <span className="section-number">03 — NOS THÉMATIQUES</span>
         </div>
@@ -389,16 +445,27 @@ function Home() {
           <span>une scène.</span>
         </h2>
         <p>
-          CUBE MÉDIAS est un espace de découverte, de transmission et
-          d'inspiration dédié à l'entrepreneuriat, à la science et à
-          l'innovation.
+          <span translate="no">CUBE MÉDIAS</span> est un espace de découverte,
+          de transmission et d'inspiration dédié à l'entrepreneuriat, à la
+          science et à l'innovation.
         </p>
       </section>
 
       <footer id="contact">
-        <a className="logo footer-logo" href="#accueil" aria-label="CUBE MÉDIAS - Accueil">
-          <img src="/images/cube-logo.png" alt="CUBE MÉDIAS" className="logo-image" />
+        <a
+          className="logo footer-logo"
+          href="#accueil"
+          aria-label="CUBE MÉDIAS - Accueil"
+          translate="no"
+        >
+          <img
+            src="/images/cube-logo.png"
+            alt="CUBE MÉDIAS"
+            className="logo-image"
+            translate="no"
+          />
         </a>
+
         <p>L'écran des idées. La voix de l'avenir.</p>
         <a href="mailto:contact@cubemedias.com">Nous écrire ↗</a>
         <small>© 2026 CUBE MÉDIAS — Tous droits réservés.</small>
